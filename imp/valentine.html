@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Bubu ❤️</title>
+    <style>
+        body {
+            background-color: #ffe4e1;
+            text-align: center;
+            font-family: 'Pacifico', sans-serif;
+            overflow: hidden;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        /* Floating Hearts Background */
+        .heart-bg {
+            position: fixed;
+            top: -10%;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: fall linear infinite;
+            z-index: -1;
+        }
+        @keyframes fall { to { transform: translateY(110vh); } }
+
+        /* Cursor Sparkle Effect */
+        .trail {
+            position: absolute;
+            width: 8px; height: 8px;
+            background: #ff4d6d;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: fadeOut 0.8s forwards;
+            z-index: 1000;
+        }
+        @keyframes fadeOut { to { opacity: 0; transform: scale(2); } }
+
+        h1 { color: #d63384; font-size: 2.2rem; text-shadow: 1px 1px #fff; z-index: 10; padding: 20px; }
+        
+        /* Buttons Container */
+        .btn-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+            height: 100px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 50px;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        #yesBtn { 
+            background-color: #ff4d6d; color: white; 
+            box-shadow: 0 0 15px #ff4d6d;
+            animation: pulse 1.5s infinite;
+            z-index: 2;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(255, 77, 109, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); }
+        }
+
+        #noBtn { 
+            background-color: #fff; color: #ff4d6d; 
+            position: relative; 
+            z-index: 1;
+        }
+
+        /* Success Screen with Animation */
+        #success-screen {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #ffe4e1;
+            z-index: 100;
+            flex-direction: column;
+            align-items: center; justify-content: center;
+            animation: fadeInScreen 1.5s ease-in-out forwards;
+        }
+        @keyframes fadeInScreen { from { opacity: 0; } to { opacity: 1; } }
+
+        .bubu-photo { 
+            width: 280px; border-radius: 20px; border: 8px solid white; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: scale(0.5);
+            animation: popIn 1s 0.5s ease-out forwards;
+        }
+        @keyframes popIn { to { opacity: 1; transform: scale(1); } }
+
+        .success-msg { opacity: 0; animation: fadeInText 1s 1.2s forwards; color: #d63384; }
+        @keyframes fadeInText { to { opacity: 1; } }
+
+    </style>
+</head>
+<body onmousemove="createTrail(event)" onclick="playMusic()">
+
+    <audio id="bgMusic" loop>
+        <source src="https://files.catbox.moe/ynpop4.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="main-content">
+        <h1>Hey my kuchi puchi ammu, <br>will you be my valentine? ❤️</h1>
+        <div class="btn-wrap">
+            <button id="yesBtn" onclick="showSuccess()">Yes!💗</button>
+            <button id="noBtn" onmouseover="moveButton()">No😂</button>
+        </div>
+        <p style="color: #ff4d6d; font-style: italic; margin-top: 50px;">"I promise to always be the reason behind your smile..."</p>
+    </div>
+
+    <div id="success-screen">
+        <h1 class="success-msg">I knew you'd say yesss, maaah mannn! ❤️</h1>
+        <img src="https://i.postimg.cc/66CQRL1y/photo-jpg.jpg" class="bubu-photo">
+        <h2 class="success-msg">I love you bubu 💖</h2>
+        <p class="success-msg" style="font-style: italic; font-size: 1.1rem; margin-top: 10px;">
+            "You make me the happiest person in the universe. <br> Thank you for everything. From stranger in same class to cutiepies thats our story.i wanna hold your hands always wanna love you till my last breath"
+        </p>
+    </div>
+
+    <script>
+        // Floating Hearts Background
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createFloatingHeart, 300);
+
+        // Mouse Trail
+        function createTrail(e) {
+            const trail = document.createElement('div');
+            trail.className = 'trail';
+            trail.style.left = e.pageX + 'px';
+            trail.style.top = e.pageY + 'px';
+            document.body.appendChild(trail);
+            setTimeout(() => trail.remove(), 800);
+        }
+
+        // Music Play
+        let musicPlayed = false;
+        function playMusic() {
+            if (!musicPlayed) {
+                document.getElementById('bgMusic').play();
+                musicPlayed = true;
+            }
+        }
+
+        // No Button Smart Move & Text Change
+        const noBtn = document.getElementById('noBtn');
+        const messages = ["Really?", "Are you sure?", "No escape! 😈", "maan ja laadle🥵", "Bubu pls? 🥺", "soch le bete💪" , "Nope! Click Yes"];
+        let msgIndex = 0;
+
+        function moveButton() {
+            playMusic();
+            noBtn.style.position = 'absolute'; // Start moving freely
+
+            const padding = 60;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            // Text change logic
+            noBtn.innerText = messages[msgIndex];
+            msgIndex = (msgIndex + 1) % messages.length;
+        }
+
+        function showSuccess() {
+            document.getElementById('main-content').style.display = 'none';
+            document.getElementById('success-screen').style.display = 'flex';
+            playMusic();
+        }
+    </script>
+</body>
+</html>
